@@ -1,7 +1,10 @@
 import math
 
+from validation import validate
+
 
 def make_change_dp(coins: list[int], amount: int) -> tuple[list[int], int, bool]:
+    validate(coins, amount)
     # dp[a] = minimum coins needed to make amount a (inf = not possible yet)
     dp = [math.inf] * (amount + 1)
     # coin_used[a] = the last coin of the best solution for a (used to rebuild it)

@@ -10,6 +10,10 @@ python -m unittest -v          # edge-case tests
 ```
 Python 3.10+, standard library only.
 
+## Contract
+Both engines require a non-negative integer `amount` and a non-empty list of positive integer coins.
+Anything else raises `ValueError`; otherwise they return `(coins, count, True)` or `([], -1, False)` if exact change is impossible.
+
 ## Why Greedy fails
 With coins `[10, 30, 40]` and change `60`, Greedy takes the largest coin first: `40 + 10 + 10` = **3 coins**.
 The optimum is `30 + 30` = **2 coins**, which DP finds. Taking the largest coin is not always safe when the coin system is non-canonical.

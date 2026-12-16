@@ -1,4 +1,8 @@
+from validation import validate
+
+
 def make_change_greedy(coins: list[int], amount: int) -> tuple[list[int], int, bool]:
+    validate(coins, amount)
     used = []
     # Try the biggest coin first
     for c in sorted(coins, reverse=True):
